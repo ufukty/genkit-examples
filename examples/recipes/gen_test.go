@@ -11,6 +11,7 @@ func isZero[C comparable](t C) bool {
 	return t == *z
 }
 
+// TODO: tests should be deterministic
 func TestOfficial(t *testing.T) {
 	g := New(t.Context(), os.Getenv("GEMINI_API_KEY"))
 	r, err := g.Generate(t.Context(), Input{
@@ -29,29 +30,29 @@ func TestOfficial(t *testing.T) {
 		t.Error("assert, expected value for Description")
 	}
 
-	if isZero(r.PrepTime) {
-		t.Error("assert, expected value for PrepTime")
+	if isZero(r.PrepTimeInSeconds) {
+		t.Error("assert, expected value for PrepTimeInSeconds")
 	}
 
-	if isZero(r.CookTime) {
-		t.Error("assert, expected value for CookTime")
+	if isZero(r.CookTimeInSeconds) {
+		t.Error("assert, expected value for CookTimeInSeconds")
 	}
 
 	if isZero(r.Servings) {
 		t.Error("assert, expected value for Servings")
 	}
 
-	// if isZero(r.Ingredients) {
-	// 	t.Error("assert, expected value for Ingredients")
-	// }
+	if len(r.Ingredients) == 0 {
+		t.Error("assert, expected length for Ingredients > 0")
+	}
 
-	// if isZero(r.Instructions) {
-	// 	t.Error("assert, expected value for Instructions")
-	// }
+	if len(r.Instructions) == 0 {
+		t.Error("assert, expected length for Instructions > 0")
+	}
 
-	// if isZero(r.Tips) {
-	// 	t.Error("assert, expected value for Tips")
-	// }
+	if len(r.Tips) == 0 {
+		t.Error("assert, expected length for Tips > 0")
+	}
 
 	fmt.Println(r)
 }

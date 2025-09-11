@@ -6,6 +6,14 @@ import (
 	"strings"
 )
 
+func printslice(ss []string) string {
+	ls := ""
+	for _, v := range ss {
+		ls += fmt.Sprintf("\n - %s", v)
+	}
+	return ls
+}
+
 func printmap(m map[string]string) string {
 	ss := []string{}
 	for k, v := range m {
@@ -23,13 +31,13 @@ func (i Input) String() string {
 
 func (r Recipe) String() string {
 	return printmap(map[string]string{
-		"Title":        r.Title,
-		"Description":  r.Description,
-		"PrepTime":     r.PrepTime,
-		"CookTime":     strconv.Itoa(r.CookTime),
-		"Servings":     strconv.Itoa(r.Servings),
-		"Ingredients":  strings.Join(r.Ingredients, ", "),
-		"Instructions": strings.Join(r.Instructions, ", "),
-		"Tips":         strings.Join(r.Tips, ", "),
+		"Title":             r.Title,
+		"Description":       r.Description,
+		"PrepTimeInSeconds": strconv.Itoa(r.PrepTimeInSeconds),
+		"CookTimeInSeconds": strconv.Itoa(r.CookTimeInSeconds),
+		"Servings":          strconv.Itoa(r.Servings),
+		"Ingredients":       printslice(r.Ingredients),
+		"Instructions":      printslice(r.Instructions),
+		"Tips":              printslice(r.Tips),
 	})
 }

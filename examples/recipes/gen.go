@@ -18,14 +18,14 @@ type Input struct {
 }
 
 type Recipe struct {
-	Title        string   `json:"title"`
-	Description  string   `json:"description"`
-	PrepTime     string   `json:"prepTime"`
-	CookTime     int      `json:"cookTime"`
-	Servings     int      `json:"servings"`
-	Ingredients  []string `json:"ingredients"`
-	Instructions []string `json:"instructions"`
-	Tips         []string `json:"tips,omitempty"`
+	Title             string   `json:"title"`
+	Description       string   `json:"description"`
+	PrepTimeInSeconds int      `json:"prepTimeInSeconds"`
+	CookTimeInSeconds int      `json:"cookTimeInSeconds"`
+	Servings          int      `json:"servings"`
+	Ingredients       []string `json:"ingredients"`
+	Instructions      []string `json:"instructions"`
+	Tips              []string `json:"tips,omitempty"`
 }
 
 type Generator struct {
