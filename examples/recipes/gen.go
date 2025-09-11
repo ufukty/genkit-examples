@@ -1,4 +1,4 @@
-// Example source:
+// From the example in:
 // https://developers.googleblog.com/en/announcing-genkit-go-10-and-enhanced-ai-assisted-development/?linkId=16710004
 package recipes
 
@@ -21,7 +21,7 @@ type Recipe struct {
 	Title        string   `json:"title"`
 	Description  string   `json:"description"`
 	PrepTime     string   `json:"prepTime"`
-	CookTime     string   `json:"cookTime"`
+	CookTime     int      `json:"cookTime"`
 	Servings     int      `json:"servings"`
 	Ingredients  []string `json:"ingredients"`
 	Instructions []string `json:"instructions"`

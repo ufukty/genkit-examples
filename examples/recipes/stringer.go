@@ -26,7 +26,7 @@ func (r Recipe) String() string {
 		"Title":        r.Title,
 		"Description":  r.Description,
 		"PrepTime":     r.PrepTime,
-		"CookTime":     r.CookTime,
+		"CookTime":     strconv.Itoa(r.CookTime),
 		"Servings":     strconv.Itoa(r.Servings),
 		"Ingredients":  strings.Join(r.Ingredients, ", "),
 		"Instructions": strings.Join(r.Instructions, ", "),
