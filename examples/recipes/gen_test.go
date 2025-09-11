@@ -12,8 +12,8 @@ func isZero[C comparable](t C) bool {
 }
 
 // TODO: tests should be deterministic
-func TestOfficial(t *testing.T) {
-	g := New(t.Context(), os.Getenv("GEMINI_API_KEY"))
+func TestGenerator_Generate(t *testing.T) {
+	g := NewGenerator(t.Context(), os.Getenv("GEMINI_API_KEY"))
 	r, err := g.Generate(t.Context(), Input{
 		Ingredient:          "avocado",
 		DietaryRestrictions: "vegetarian",

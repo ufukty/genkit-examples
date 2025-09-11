@@ -53,7 +53,7 @@ func (g *Generator) Generate(ctx context.Context, input Input) (Recipe, error) {
 	return recipe, nil
 }
 
-func New(ctx context.Context, apikey string) *Generator {
+func NewGenerator(ctx context.Context, apikey string) *Generator {
 	api := &googlegenai.GoogleAI{
 		APIKey: apikey,
 	}
